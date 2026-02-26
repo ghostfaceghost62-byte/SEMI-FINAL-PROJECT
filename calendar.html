@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Calendar - Philippines</title>
+<button class="back-btn" onclick="history.back()"><== Back</button>
+<style>
+    :root {
+        --primary-color: #0038a8;
+        --accent-color: #ce1126;
+        --bg-color: #f0f2f5;
+        --card-bg: #ffffff;
+        --text-main: #333;
+        --border-color: #e0e0e0;
+        --holiday-bg: #ffebee;
+        --holiday-text: #c62828;
+        --birthday-bg: #e8f5e9;
+        --birthday-text: #2e7d32;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 20px;
+        color: var(--text-main);
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary-color);
+        margin: 10px 0 30px;
+    }
+
+    .student-info {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .calendar-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .month-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+    }
+
+    .month-header {
+        background: var(--primary-color);
+        color: #fff;
+        text-align: center;
+        padding: 8px;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    th, td {
+        border: 1px solid var(--border-color);
+        text-align: left;
+        vertical-align: top;
+        padding: 4px;
+        font-size: 12px;
+        height: 60px;
+    }
+
+    th {
+        text-align: center;
+        background: #f5f5f5;
+    }
+
+    .date-num {
+        font-weight: bold;
+        display: block;
+    }
+
+    td.holiday {
+        background: var(--holiday-bg);
+    }
+
+    td.holiday .date-num {
+        color: var(--holiday-text);
+    }
+
+    td.birthday {
+        background: var(--birthday-bg);
+        border: 2px solid var(--birthday-text);
+    }
+
+    .event {
+        font-size: 10px;
+    }
+
+    .legend {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 13px;
+    }
+
+    .legend span {
+        padding: 5px 10px;
+        margin: 5px;
+        display: inline-block;
+        border: 1px solid #ccc;
+    }
+
+     /* --- BACK BUTTON --- */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #fff;
+    background: rgba(20, 20, 30, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.4);
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.back-btn:hover {
+    background: rgba(0, 245, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="student-info">
+    ITC122 Intro To Web Design – Midterm Lab Exam<br>
+    Name: Arope, Ian Laurenz E.
+</div>
+
+<h1>2026 Calendar – Philippines</h1>
+
+<div class="calendar-container">
+
+<!-- JANUARY -->
+<div class="month-card">
+<div class="month-header">January</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td></td>
+<td class="holiday"><span class="date-num">1</span><span class="event">New Year's Day</span></td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+</table>
+</div>
+
+<!-- FEBRUARY -->
+<div class="month-card">
+<div class="month-header">February</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+<tr><td class="holiday"><span class="date-num">17</span><span class="event">Chinese New Year</span></td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+<tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+</table>
+</div>
+
+<!-- MARCH -->
+<div class="month-card">
+<div class="month-header">March</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+<tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+<tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+<tr><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- APRIL -->
+<div class="month-card">
+<div class="month-header">April</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td>1</td>
+<td class="holiday"><span class="date-num">2</span><span class="event">Maundy Thursday</span></td>
+<td class="holiday"><span class="date-num">3</span><span class="event">Good Friday</span></td>
+<td class="holiday"><span class="date-num">4</span><span class="event">Black Saturday</span></td></tr>
+<tr><td>5</td><td>6</td><td>7</td><td>8</td>
+<td class="holiday"><span class="date-num">9</span><span class="event">Araw ng Kagitingan</span></td>
+<td>10</td><td>11</td></tr>
+<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- MAY -->
+<div class="month-card">
+<div class="month-header">May</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td></td>
+<td class="holiday"><span class="date-num">1</span><span class="event">Labor Day</span></td><td>2</td><td>3</td></tr>
+<tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+<tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+<tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+</table>
+</div>
+
+<!-- JUNE -->
+<div class="month-card">
+<div class="month-header">June</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+<td class="holiday"><span class="date-num">12</span><span class="event">Independence Day  </span></td>
+<td>13</td></tr>
+<tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+<tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+<tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- JULY -->
+<div class="month-card">
+<div class="month-header">July</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+</table>
+</div>
+
+<!-- AUGUST -->
+<div class="month-card">
+<div class="month-header">August</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td>
+<td>1</td><td>2</td></tr>
+<tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td class="holiday"><span class="date-num">15</span><span class="event">N/A</span></td><td>16</td></tr>
+<tr><td>17</td><td>18</td><td>19</td><td>20</td>
+<td class="holiday"><span class="date-num">21</span><span class="event">Ninoy Aquino Day</span></td>
+<td>22</td><td>23</td></tr>
+<tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+<tr><td class="holiday"><span class="date-num">31</span><span class="event">National Heroes Day</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- SEPTEMBER -->
+<div class="month-card">
+<div class="month-header">September</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+<tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+<tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- OCTOBER -->
+<div class="month-card">
+<div class="month-header">October</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+<tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+<tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td></tr>
+</table>
+</div>
+
+<!-- NOVEMBER -->
+<div class="month-card">
+<div class="month-header">November</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td>
+<td class="holiday"><span class="date-num">1</span><span class="event">All Saints' Day</span></td></tr>
+<tr><td class="holiday"><span class="date-num">2</span><span class="event">All Souls' Day</span></td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="holiday"><span class="date-num">30</span><span class="event">Bonifacio Day</span></td></tr>
+<tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+<tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+<tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+<tr><td>29</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<!-- DECEMBER -->
+<div class="month-card">
+<div class="month-header">December</div>
+<table>
+<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>6</td><td>7</td>
+<td class="holiday"><span class="date-num">8</span><span class="event">Immaculate Conception</span></td>
+<td>9</td><td>10</td>
+<td class="birthday"><span class="date-num">11</span><span class="event">My Birthday</span></td>
+<td>12</td></tr>
+<tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+<tr><td>20</td><td>21</td><td>22</td><td>23</td>
+<td class="holiday"><span class="date-num">24</span><span class="event">Christmas Eve</span></td>
+<td class="holiday"><span class="date-num">25</span><span class="event">Christmas Day</span></td>
+<td>26</td></tr>
+<tr><td>27</td><td>28</td><td>29</td>
+<td class="holiday"><span class="date-num">30</span><span class="event">Rizal Day</span></td>
+<td class="holiday"><span class="date-num">31</span><span class="event">Last Day</span></td><td></td><td></td></tr>
+</table>
+</div>
+
+
+
+</div><div class="legend">
+    <span style="background: var(--holiday-bg); border: 1px solid var(--holiday-text); color: var(--holiday-text);">Holiday</span>
+    <span style="background: var(--birthday-bg); border: 2px solid var  (--birthday-text); color: var(--birthday-text);">Birthday</span>
+</div>      
+
+</body>
+</html> 

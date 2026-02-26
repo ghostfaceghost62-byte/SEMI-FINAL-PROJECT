@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITC122 Semi-Final Examination</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body onload="initializeSystem()">
+
+    <div class="scanlines"></div>
+    <div id="cursor-glow"></div>
+
+    <nav>
+        <div class="nav-brand">Intro to Web Design | ITC112</div>
+        <div class="system-stats">
+            RAM: <span id="ram-usage">0</span>% | CPU: <span id="cpu-usage">0</span>%
+        </div>
+        <div id="clock" class="digital-clock">00:00:00</div>
+        <button onclick="toggleMode()" class="toggle-btn">Toggle Overdrive</button>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1 class="glitch" data-text="SEMI-FINAL PROJECT">SEMI-FINAL PROJECT</h1>
+            <p id="typing-text"></p>
+        </section>
+
+        <section class="menu-container">
+            <a href="activities.html" class="gamer-card tilt-card" onmouseover="playBeep(440)">
+                <div class="card-content">
+                    <h2>HTML/CSS</h2>
+                    <p>View all compiled activities.</p>
+                </div>
+            </a>
+            
+            <a href="calendar.html" class="gamer-card tilt-card" onmouseover="playBeep(440)">
+                <div class="card-content">
+                    <h2>Exam Calendar</h2>
+                    <p>2026 Birthday And Hollidays.</p>
+                </div>
+            </a>
+
+            <a href="favorites.html" class="gamer-card tilt-card" onmouseover="playBeep(440)">
+                <div class="card-content">
+                    <h2>Top Websites</h2>
+                    <p>Top 10 Favorite Website's.</p>
+                </div>
+            </a>
+
+            <a href="form.html" class="gamer-card tilt-card" onmouseover="playBeep(440)">
+                <div class="card-content">
+                    <h2>Registration</h2>
+                    <p>Encrypted email sign up.</p>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 ITC122 | Semi-Final Project ni pogi <h1 style="color:rgb(13, 110, 236);">Ian Laurenz Arope</h1></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
