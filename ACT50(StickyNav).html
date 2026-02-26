@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <button class="back-btn" onclick="history.back()"><== Back</button>
+
+
+<style>
+body {
+    margin: 0;
+}
+
+.header {
+    background-color: #f1f1f1;
+    padding: 20px;
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    position: -webkit-sticky; 
+    position: sticky;
+    top: 0;
+}
+
+li {
+    float: left;
+}
+
+li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover {
+    background-color: #111;
+}
+
+.content {
+    padding: 20px;
+    height: 1000px;
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #fff;
+    background: rgba(20, 20, 30, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.4);
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.back-btn:hover {
+    background: rgba(0, 245, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+    transform: translateY(-3px);
+}   
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Scroll Down</h2>
+</div>
+
+<ul>
+  <li><a href="#home">Home</a></li>
+  <li><a href="#news">News</a></li>
+</ul>
+
+<div class="content">
+  <p>The navigation bar will stick to the top when you scroll.</p>
+</div>
+
+</body>
+</html>

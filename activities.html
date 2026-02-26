@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --primary-neon: #00f2ff; 
+            --secondary-neon: #7000ff; 
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 242, 255, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 40px 0;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1200px;
+            padding-bottom: 50px;
+        }
+
+       
+        .activity-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .activity-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-neon);
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        .status-badge {
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary-neon);
+            align-self: flex-end;
+            margin-bottom: -20px; 
+        }
+
+        h2 {
+            margin: 10px 0;
+            font-size: 1.4rem;
+        }
+
+        p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex-grow: 1; 
+        }
+
+        .stats {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--primary-neon);
+            font-weight: bold;
+        }
+
+        
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s ease-out;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .activity-card:hover h2 {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #fff;
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 245, 255, 0.4);
+            border-radius: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 245, 255, 0.15);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .dashboard-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 15px;
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-box h3 {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 15px 0;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .stat-sub {
+            font-size: 1rem;
+            color: var(--text-dim);
+        }
+
+        .stat-percent {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-stats {
+                flex-direction: column;
+            }
+            .stat-box {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 20px 0;
+            }
+            .stat-box:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 25px auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-sizing: border-box;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+        
+        #no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px dashed rgba(255,255,255,0.2);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="history.back()"><== Back</button>
+
+    <header>
+        <h1>Activity Dashboard</h1>
+        <p style="letter-spacing: 2px;">Level 24 | Gold Rank • Ready to Launch </p>
+        <p style="letter-spacing: 2px;">(complete of all 68 activities of semi-finals)</p>
+        <div class="search-container">
+            <input type="text" id="actSearch" class="search-input" placeholder="SEARCH FOR AN ACT OR TOPIC...">
+        </div>
+        
+        <div class="dashboard-stats">
+            <div class="stat-box">
+                <span class="stat-icon">⭐</span>
+                <h3>Highest XP</h3>
+                <div class="stat-value"><span id="max-xp">2000</span> <span class="stat-sub">XP</span></div>
+                <div class="stat-percent" id="max-xp-name">Calculating...</div>
+            </div>
+            
+            <div class="stat-box" style="--primary-neon: #ff007b;">
+                <span class="stat-icon" style="color: #ff007b;">📉</span>
+                <h3>Lowest Progress</h3>
+                <div class="stat-value" style="color: #ff007b;"><span id="min-progress">67</span> <span class="stat-sub">%</span></div>
+                <div class="stat-percent" id="min-progress-name">Calculating...</div>
+            </div>
+
+            <div class="stat-box" style="--primary-neon: #ccff00;">
+                <span class="stat-icon" style="color: #ccff00;">📊</span>
+                <h3>Total Completed</h3>
+                <div class="stat-value" style="color: #ccff00;"><span id="completed-count">22</span> <span class="stat-sub">Acts</span></div>
+                <div class="stat-percent">Out of <span id="total-acts">68</span> total</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container" id="activity-container">
+        
+        <a href="ACT1(idselector).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 1 ID selector</h2>
+            <p>Learning to use CSS ID selectors for precise styling of specific HTML elements.</p>
+            <div class="stats">
+                <span>XP: +1500</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT2(ClassSelector).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Pending</span>
+            <h2>ACT 2 Class Selector</h2>
+            <p>Learning to use CSS class selectors for styling multiple HTML elements with shared properties.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 85%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT3(ClassSpecific).html" class="activity-card" style="--primary-neon: #ccff00;">
+            <span class="status-badge" style="color: #ccff00; background: rgba(204, 255, 0, 0.1);">Completed</span>
+            <h2>ACT 3 Class Specific</h2>
+            <p>Implementing class-specific background image manipulation techniques using CSS for enhanced visual effects.</p>
+            <div class="stats" style="color: #ccff00;">
+                <span>Efficiency: 100%</span>
+                <span>Type: Side Quest</span>
+            </div>
+        </a>
+
+        <a href="ACT4(MultipleClass).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 4 Multiple Classes</h2>
+            <p>Learning to use multiple CSS classes for styling HTML elements with shared and unique properties.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT5(GroupSelectors).html" class="activity-card" style="--primary-neon: #ccff00;">
+            <span class="status-badge" style="color: #ccff00; background: rgba(204, 255, 0, 0.1);">Completed</span>
+            <h2>ACT 5 Group Selectors</h2>
+            <p>Implementing group selector techniques for efficient CSS styling of multiple HTML elements.</p>
+            <div class="stats" style="color: #ccff00;">
+                <span>Efficiency: 100%</span>
+                <span>Type: Side Quest</span>
+            </div>
+        </a>
+
+        <a href="ACT6(Comment).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Ongoing</span>
+            <h2>ACT 6 Comments in CSS</h2>
+            <p>Implementing CSS comments for better code readability and maintainability in web applications.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 67%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT7(ExternalStyle).html" class="activity-card" style="--primary-neon: #ccff00;">
+            <span class="status-badge" style="color: #ccff00; background: rgba(204, 255, 0, 0.1);">Completed</span>
+            <h2>ACT 7 External Styles</h2>
+            <p>Implementing external CSS styles for modular and reusable styling in web applications.</p>
+            <div class="stats" style="color: #ccff00;">
+                <span>Efficiency: 100%</span>
+                <span>Type: Side Quest</span>
+            </div>
+        </a>
+
+        <a href="ACT8(InternalStyle).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Pending</span>
+            <h2>ACT 8 Internal Styles</h2>
+            <p>Implementing internal CSS styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 85%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT9(InlineStyle).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 9 Inline Styles</h2>
+            <p>Implementing inline CSS styles for direct styling of HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +2700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT10(MultipleStyle).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Ongoing</span>
+            <h2>ACT 10 Multiple Styles</h2>
+            <p>Implementing multiple CSS styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 15%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+         <a href="ACT11(CSSBG).html" class="activity-card" style="--primary-neon: #ff7300;">
+            <span class="status-badge" style="color: #ec8004; background: rgba(255, 136, 0, 0.1);">Available</span>
+            <h2>ACT 11 CSS Backgrounds</h2>
+            <p>Implementing CSS background styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #ff7300;">
+                <span>XP: +100</span>
+                <span>Rank: bronze</span>
+            </div>
+        </a>
+
+        <a href="ACT12(TextColor).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 12 Text Color</h2>
+            <p>Implementing CSS text color styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +300</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT13(BorderColor).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 13 Border Color</h2>
+            <p>Implementing CSS border color styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT14(BGColor1).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 14 Background Color </h2>
+            <p>Implementing CSS background color styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT15(BGColor2).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 15 Background Color </h2>
+            <p>Implementing CSS background color styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT16(BGImage).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 16 Background Image</h2>
+            <p>Implementing CSS background image styles for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +710</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT17(BGImageHV).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 17 Background Image Horizontal/Vertical</h2>
+            <p>Implementing CSS background image horizontal and vertical positioning styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT18(BGImageNR).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 18 Background Image No Repeat</h2>
+            <p>Implementing CSS background image no repeat styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +899</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT19(BGImagePos).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 19 Background Image Position</h2>
+            <p>Implementing CSS background image position styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT20(BGImageFixed).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 20 Background Image Fixed</h2>
+            <p>Implementing CSS background image fixed styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT21(BGImageSP).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 21 Background Image Size and Position</h2>
+            <p>Implementing CSS background image size and position styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT22(BGImageFull).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 22 Background Image Full</h2>
+            <p>Implementing CSS background image full styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT23(CSSBorder).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 23 Border Color</h2>
+            <p>Implementing CSS border color styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+        
+        <a href="ACT24(Margins).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 24 Margins</h2>
+            <p>Learning to use CSS margins for spacing HTML elements.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT25(MarginsSides).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 25 Margins Sides</h2>
+            <p>Learning to use CSS margins for spacing HTML elements on specific sides.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT26(MarginsSP).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 26 Margins Specific Sides</h2>
+            <p>Learning to use CSS margins for spacing HTML elements on specific sides.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT27(PaddingSides).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 27 Padding Sides</h2>
+            <p>Learning to use CSS padding for spacing HTML elements on specific sides .</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT28(CSSHW1).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 28 CSS Homework 1</h2>
+            <p>Implementing CSS background color styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT29(CSSHW2).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Ongoing</span>
+            <h2>ACT 29 CSS Homework 2</h2>
+            <p>Implementing CSS background color styles for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT30(PaddingSides).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 30 Padding Sides</h2>
+            <p>Learning to use CSS padding for spacing HTML elements on specific sides .</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT31(TextColor).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 31 Text Color</h2>
+            <p>Implementing CSS text color styles for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT32(TextAlign).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 32 Text Align</h2>
+            <p>Learning to use CSS text alignment for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT33(TextDeco).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 33 Text Decoration</h2>
+            <p>Learning to use CSS text decoration for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT34(TextTransform).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 34 Text Transform</h2>
+            <p>Learning to use CSS text transform for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT35(FontSize).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 35 Font Size</h2>
+            <p>Learning to use CSS font size for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT36(LetterSpacing).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 36 Letter Spacing</h2>
+            <p>Learning to use CSS letter spacing for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT37(LineHeight).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 37 Line Height</h2>
+            <p>Learning to use CSS line height for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT38(TextDirection).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 38 Text Direction</h2>
+            <p>Learning to use CSS text direction for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT39(WordSpacing).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 39 Word Spacing</h2>
+            <p>Learning to use CSS word spacing for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT40(TextShadow).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 40 Text Shadow</h2>
+            <p>Learning to use CSS text shadow for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT41(Opacity).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 41 Opacity</h2>
+            <p>Learning to use CSS opacity for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT42(HoverEffect).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 42 Hover Effect</h2>
+            <p>Learning to use CSS hover effects for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT43(VerticalNav).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 43 Vertical Navigation</h2>
+            <p>Learning to use CSS vertical navigation for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT44(ActiveNav).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 44 Active Navigation</h2>
+            <p>Learning to use CSS active navigation for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT45(CenterLinks).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 45 Center Links</h2>
+            <p>Learning to use CSS center links for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT46(HorizontalNav).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 46 Horizontal Navigation</h2>
+            <p>Learning to use CSS horizontal navigation for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT47(ActiveLink).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 47 Active Link</h2>
+            <p>Learning to use CSS active link for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT48(Dividers).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 48 Dividers</h2>
+            <p>Learning to use CSS dividers for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT49(FixedNav).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 49 Fixed Navigation</h2>
+            <p>Learning to use CSS fixed navigation for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT50(StickyNav).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 50 Sticky Navigation</h2>
+            <p>Learning to use CSS sticky navigation for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT51(Styling Input Fields).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 51 Styling Input Fields</h2>
+            <p>Learning to use CSS styling input fields for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT52(Padded Inputs).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 52 Padded Inputs</h2>
+            <p>Learning to use CSS padded inputs for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT53(Input Fields with Borders).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 53 Input Fields with Borders</h2>
+            <p>Learning to use CSS input fields with borders for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT54(Input Fields with Color on Focus).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 54 Input Fields with Color on Focus</h2>
+            <p>Learning to use CSS input fields with color on focus for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT55(Input Field with an Icon Inside).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 55 Input Field with an Icon Inside</h2>
+            <p>Learning to use CSS input field with an icon inside for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT56(Animate Width of Search Input).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 56 Animate Width of Search Input</h2>
+            <p>Learning to use CSS animate width of search input for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT57(Styling Textarea).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 57 Styling Textarea</h2>
+            <p>Learning to use CSS styling textarea for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT58(Styling a Select Menu).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 58 Styling a Select Menu</h2>
+            <p>Learning to use CSS styling a select menu for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT59(Styling Form Buttons).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 59 Styling Form Buttons</h2>
+            <p>Learning to use CSS styling form buttons for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT60(Button Colors).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 60 Button Colors</h2>
+            <p>Learning to use CSS button colors for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT61(Button Sizes).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 61 Button Sizes</h2>
+            <p>Learning to use CSS button sizes for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT62(Button Padding).html" class="activity-card" style="--primary-neon: #00ff40;">
+            <span class="status-badge" style="color: #20f005; background: rgba(1, 228, 12, 0.1);">Completed</span>
+            <h2>ACT 62 Button Padding</h2>
+            <p>Learning to use CSS button padding for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #00ff40;">
+                <span>Gold: 1200G</span>
+                <span>Tier: Emerald</span>
+            </div>
+        </a>
+
+        <a href="ACT63(Rounded Buttons).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 63 Rounded Buttons</h2>
+            <p>Learning to use CSS rounded buttons for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+        <a href="ACT64(Colored Button Borders).html" class="activity-card" style="--primary-neon: #f0eeed;">
+            <span class="status-badge" style="color: #9b8b78; background: rgba(156, 136, 113, 0.1);">Available</span>
+            <h2>ACT 64 Colored Button Borders</h2>
+            <p>Learning to use CSS colored button borders for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #f0eeed;">
+                <span>XP: +967</span>
+                <span>Rank: Iron</span>
+            </div>
+        </a>
+
+        <a href="ACT65(Hoverable Buttons).html" class="activity-card" style="--primary-neon: #ff007b;">
+            <span class="status-badge" style="color: #ff007b; background: rgba(255, 0, 123, 0.1);">Completed</span>
+            <h2>ACT 65 Hoverable Buttons</h2>
+            <p>Learning to use CSS hoverable buttons for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff007b;">
+                <span>Progress: 100%</span>
+                <span>Tier: Master</span>
+            </div>
+        </a>
+
+        <a href="ACT66(Shadow Buttons).html" class="activity-card" style="--primary-neon: #fbff05;">
+            <span class="status-badge" style="color: #f7f200; background: rgba(236, 252, 9, 0.1);">Available</span>
+            <h2>ACT 66 Shadow Buttons</h2>
+            <p>Learning to use CSS shadow buttons for styling HTML elements within the same document.</p>
+             <div class="stats" style="color: #fbff05;">
+                <span>XP: +700</span>
+                <span>Rank: Gold</span>
+            </div>
+        </a>
+
+        <a href="ACT67(Set Button Widths).html" class="activity-card" style="--primary-neon: #ff0800;">
+            <span class="status-badge" style="color: #f00505; background: rgba(255, 0, 123, 0.1);">Canceled</span>
+            <h2>ACT 67 Set Button Widths</h2>
+            <p>Learning to use CSS set button widths for styling HTML elements within the same document.</p>
+            <div class="stats" style="color: #ff1100;">
+                <span>Progress: 35%</span>
+                <span>Tier: Grand Master</span>
+            </div>
+        </a>
+
+        <a href="ACT68(Animated Button).html" class="activity-card">
+            <span class="status-badge">Active</span>
+            <h2>ACT 68 Animated Button</h2>
+            <p>Learning to use CSS animated buttons for styling HTML elements within the same document.</p>
+            <div class="stats">
+                <span>XP: +1700</span>
+                <span>Rank: Diamond</span>
+            </div>
+        </a>
+
+
+        <div id="no-results">No activities found matching your search.</div>
+
+    </div>
+
+<script>
+const searchInput = document.getElementById('actSearch');
+const noResultsDiv = document.getElementById('no-results');
+
+if (searchInput) {
+    searchInput.addEventListener('input', function() {
+        const filter = searchInput.value.toLowerCase();
+        const cards = document.querySelectorAll('.activity-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('h2').innerText.toLowerCase();
+            const descEl = card.querySelector('p');
+            const description = descEl ? descEl.innerText.toLowerCase() : '';
+            
+            if (title.includes(filter) || description.includes(filter)) {
+                card.style.display = "flex"; 
+                visibleCount++;
+            } else {
+                card.style.display = "none"; 
+            }
+        });
+
+        
+        if (visibleCount === 0) {
+            noResultsDiv.style.display = "block";
+        } else {
+            noResultsDiv.style.display = "none";
+        }
+    });
+}
+</script>
+</body>
+</html>
